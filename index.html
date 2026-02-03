@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="start-content">
+                <h1>🎯 Quiz Master</h1>
+                <p class="subtitle">Test your knowledge with our interactive quiz!</p>
+                <div class="quiz-info">
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>✓ Multiple Choice Questions</li>
+                        <li>✓ Multi-Select Questions</li>
+                        <li>✓ Fill in the Blanks</li>
+                        <li>✓ True/False Questions</li>
+                        <li>✓ Instant Scoring</li>
+                    </ul>
+                </div>
+                <button class="btn-primary" onclick="startQuiz()">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-container">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div class="question-counter">
+                    Question <span id="currentQuestion">1</span> of <span id="totalQuestions">0</span>
+                </div>
+
+                <div class="question-section">
+                    <h2 id="questionText"></h2>
+                    <p id="questionType" class="question-type"></p>
+
+                    <div id="answersContainer" class="answers-container"></div>
+
+                    <div id="fillBlankContainer" class="fill-blank" style="display:none;">
+                        <input type="text" id="fillBlankInput" placeholder="Type your answer..." />
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="previousQuestion()" id="prevBtn">← Previous</button>
+                    <button class="btn-primary" onclick="nextQuestion()" id="nextBtn">Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-container">
+                <h1>🏆 Quiz Complete!</h1>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="finalScore">0</span>
+                        <p>out of <span id="totalScore">0</span></p>
+                    </div>
+                </div>
+
+                <div class="score-percentage">
+                    <p>Your Score: <strong id="percentageScore">0%</strong></p>
+                </div>
+
+                <div class="result-message" id="resultMessage"></div>
+
+                <div class="results-details" id="resultsDetails"></div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="reviewAnswers()">Review Answers</button>
+                    <button class="btn-primary" onclick="restartQuiz()">Retake Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="reviewScreen" class="screen">
+            <div class="review-container">
+                <h1>📋 Answer Review</h1>
+                <div id="reviewContent"></div>
+                <button class="btn-primary" onclick="goBackToResults()">Back to Results</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
